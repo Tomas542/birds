@@ -9,6 +9,8 @@ repos:
         args: [--allow-multiple-documents]
       - id: detect-private-key
       - id: end-of-file-fixer
+      - id: no-commit-to-branch
+        args: [--branch, master]
 
     # remove metadata from Jupyter
   - repo: https://github.com/srstevenson/nb-clean
