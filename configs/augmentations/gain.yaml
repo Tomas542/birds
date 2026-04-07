@@ -1,0 +1,7 @@
+gain:
+  _target_: torch_audiomentations.Gain
+  min_gain_in_db: -18
+  max_gain_in_db: 6
+  mode: "per_example"
+  p: 0.5
+  output_type: "${augmentations.default.output_type}"

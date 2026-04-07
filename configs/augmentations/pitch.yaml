@@ -1,0 +1,7 @@
+pitch:
+  _target_: torch_audiomentations.PitchShift
+  min_transpose_semitones: -4
+  max_transpose_semitones: 4
+  mode: "per_example"
+  p: 0.5
+  output_type: "${augmentations.default.output_type}"

@@ -1,0 +1,84 @@
+[project]
+authors = [
+      { name = "Artyom Iudin" },
+]
+name = "birds"
+requires-python = ">= 3.10, < 3.11"
+description = ""
+version = "0.1"
+readme = "README.md"
+dependencies = [
+      "torch==2.6.0",
+      "torchaudio==2.6.0",
+      "torchvision==0.21.0",
+      "pytorch-lightning==2.6.0",
+      "torchmetrics==1.8.2",
+      "soundfile==0.13.1",
+      "hydra-core==1.3.2",
+      "torch-audiomentations==0.12.0",
+      "ipykernel>=7.2.0,<8",
+      "ipywidgets>=8.1.8,<9",
+      "jaxtyping==0.3.4", "einops==0.8.1",
+]
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[dependency-groups]
+dev = ["pre-commit >=4.5.1,<4.6"]
+
+[tool.pixi.environments]
+default = { solve-group = "default" }
+dev = { features = ["dev"], solve-group = "default" }
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tool.pixi.dependencies]
+python = "3.10.*"
+
+[tool.pixi.pypi-dependencies]
+torch = { version = ">=2.6.0, <2.7", index = "https://download.pytorch.org/whl/cu126" }
+torchvision = { version = ">=0.21.0, <0.22", index = "https://download.pytorch.org/whl/cu126" }
+torchaudio = { version = ">=2.6.0, <2.7", index = "https://download.pytorch.org/whl/cu126" }
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = 80
+indent-style = "space"
+quote-style = "double"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint]
+select = [
+      "F",   # Formats
+      "E",   # Errors
+      "W",   # Whitespace
+      "I",   # Imports
+      "ARG", # Unused arguments
+      "SIM", # Code simplifications
+      "Q",   # Quotes
+      "PIE", # Unnecessary operation
+      "A",   # Built-ins shadowing
+      "B",   # Bugs
+      "PLE", # Errors
+      "UP",  # Warn if certain things can changed due to newer Python versions
+      "C4",  # Catch incorrect use of comprehensions
+      "ICN", # Use common import conventions
+      "RET", # Return practices
+      "PTH", # Pathlib instead of os.path
+      "NPY", # NumPy things
+]
+ignore = [
+      "E741",
+      "N803",
+      "RET504",
+      "ISC001",
+      "F722",
+]
+task-tags = ["TODO"]

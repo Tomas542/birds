@@ -1,0 +1,12 @@
+_target_: pytorch_lightning.Trainer
+
+# GPU
+devices: 1
+accelerator: "gpu"
+
+# debug
+enable_model_summary: False # printing accelerator, params
+num_sanity_val_steps: 0 # debug steps at the beggining
+fast_dev_run: False # debug run
+
+deterministic: True

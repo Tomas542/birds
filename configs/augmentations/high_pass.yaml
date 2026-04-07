@@ -1,0 +1,6 @@
+high_pass:
+  _target_: torch_audiomentations.HighPassFilter
+  min_cutoff_freq: 20
+  max_cutoff_freq: 2400
+  p: 0.5
+  output_type: "${augmentations.default.output_type}"

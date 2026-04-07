@@ -1,0 +1,4 @@
+default:
+  # Shared variables
+  metric: "val_f1"
+  mode: "max"

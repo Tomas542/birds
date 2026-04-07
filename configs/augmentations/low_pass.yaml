@@ -1,0 +1,6 @@
+low_pass:
+  _target_: torch_audiomentations.LowPassFilter
+  min_cutoff_freq: 150
+  max_cutoff_freq: 7500
+  p: 0.5
+  output_type: "${augmentations.default.output_type}"
